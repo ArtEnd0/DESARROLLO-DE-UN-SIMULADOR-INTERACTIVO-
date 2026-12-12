@@ -1,0 +1,648 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>PC LAB 3D — Virtual Computer Simulator</title><style>*{box-sizing:border-box}html{color-scheme:dark;--bg:#0c111c;--panel:#141b2a;--hover:#202c42;--border:#29344a;--text:#e9eff9;--muted:#a4afc4;--accent:#38ccf1;--blue:#2477ee;--shadow:#05081080;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+html[data-theme=light]{color-scheme:light;--bg:#eff4fa;--panel:#fff;--hover:#dde8fa;--border:#c7d4e6;--text:#16263d;--muted:#435574;--accent:#006d8b;--blue:#1261d5;--shadow:#24355525}
+body{margin:0;background:var(--bg);color:var(--text);font-size:1rem}button,input,select{font:inherit}button,input,select{border:1px solid var(--border);border-radius:.48rem;background:var(--bg);color:var(--text);padding:.58rem .68rem;min-width:0}button{cursor:pointer;font-size:.875rem;font-weight:600}button:hover{background:var(--hover);border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:var(--blue);color:white;border-color:transparent;box-shadow:0 4px 15px #1d67dd35}.primary:hover{background:#195fcd;color:white}.selected{border-color:var(--accent);color:var(--accent)}.danger{color:#f78996}html[data-theme=light] .danger{color:#a32433}button svg,svg{width:1.35rem;height:1.35rem;flex:none}label{display:grid;gap:.32rem;font-size:.875rem;color:var(--muted);min-width:0}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:1.8rem}p,small{color:var(--muted)}p{line-height:1.55;margin:.55rem 0 1rem}h1,h2{margin:0;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.12}h2{font-size:1.12rem;line-height:1.3;margin-bottom:.9rem}small{display:block;font-size:.8rem}hr{border:0;border-top:1px solid var(--border);margin:1rem 0}
+.shell{height:100dvh;display:grid;grid-template-columns:224px minmax(0,1fr)}.sidebar{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--border);padding:1.3rem .85rem;overflow:auto}.brand{display:flex;align-items:center;gap:.7rem;font-size:1.25rem;font-weight:800;line-height:1.2;padding:.15rem .3rem 1.5rem;letter-spacing:.04em;white-space:nowrap}.brand em{color:var(--accent);font-style:normal}.brand small{font-size:.62rem;letter-spacing:.14em;margin-top:.17rem}.brand-icon{display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid #2e9cd1;border-radius:.6rem;color:var(--accent);background:#1977d02c}.brand-icon svg{width:1.55rem;height:1.55rem}.nav-label,.section-label{color:var(--muted);font-size:.72rem;letter-spacing:.10em;font-weight:700}.nav-label{margin:0 .55rem .7rem}.sidebar nav{display:grid;gap:.25rem}.sidebar nav button{text-align:left;display:flex;align-items:center;gap:.7rem;border-color:transparent;background:transparent;color:var(--muted);padding:.65rem .55rem}.sidebar nav button:hover,.sidebar nav button.active{color:var(--text);background:var(--hover)}.sidebar nav button.active{box-shadow:inset 3px 0 var(--accent);color:var(--accent)}.side-footer{margin-top:auto;padding:1.5rem .45rem 0;color:var(--muted);font-size:.79rem}.side-footer i,.project-status i,.viewer-head i{display:inline-block;width:.45rem;height:.45rem;background:#39dca7;border-radius:50%;margin-right:.4rem}.surface{display:grid;grid-template-rows:62px minmax(0,1fr);min-width:0}.surface header{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(.9rem,3vw,2rem);gap:.5rem;border-bottom:1px solid var(--border);background:var(--panel);font-size:.875rem;color:var(--muted)}header b{padding:0 .35rem;color:var(--accent)}.header-tools,.actions,.split,.wizard-nav,.viewer-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.project-status{color:var(--text);background:var(--bg);border:1px solid var(--border);padding:.48rem .65rem;border-radius:.4rem;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.split,.wizard-nav{justify-content:space-between}main{overflow:auto;padding:clamp(.9rem,3vw,2rem);max-width:1600px;width:100%;margin:auto;height:100%}.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.05rem}.heading p{margin:.55rem 0 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin-bottom:1rem}.metrics>div,.card,.viewer{background:var(--panel);border:1px solid var(--border);border-radius:.7rem;min-width:0}.metrics>div{display:grid;gap:.36rem;padding:.75rem .9rem}.metrics span{font-size:.72rem;letter-spacing:.09em;color:var(--muted);font-weight:650}.metrics strong{font-size:1.42rem}.metrics small{display:inline}.metrics .status{color:var(--accent);font-size:1.12rem}.lab-grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(255px,1fr);gap:1rem;margin-bottom:1rem}.viewer{position:relative;overflow:hidden;background:#0b1422;min-height:435px;display:flex;flex-direction:column;color:#dbe9fb}.viewer canvas{width:100%;height:auto;min-height:320px;flex:1;display:block;touch-action:none;cursor:grab}.viewer canvas:active{cursor:grabbing}.viewer-head,.viewer-foot{padding:.65rem .85rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#121c2c}.viewer-head button,.viewer-controls button{background:#19273c;color:#dbe9fb;border-color:#36506f}.viewer-controls button.selected{border-color:#47d7f5;color:#60ebff}.viewer-controls{padding:.45rem .65rem;background:#101a2a}.viewer-foot{font-size:.74rem;color:#9aacc5}.viewer-head i{background:#47d7f5}.card{padding:1rem;box-shadow:0 8px 18px -16px var(--shadow)}main>.card,.workspace{margin-bottom:1rem}.side-panel label+label,.card label+.actions,.form-grid+.actions{margin-top:.65rem}.tabs{display:flex;gap:.35rem;margin-bottom:.95rem;padding:.26rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg)}.tabs button{flex:1;border-color:transparent}.tabs button.selected{background:var(--hover)}.part-tile{display:flex;gap:.6rem;align-items:center;padding:.7rem;margin:.75rem 0;background:var(--hover);border-radius:.45rem}.part-tile svg,.module svg{color:var(--accent)}.part-tile[draggable]{cursor:grab}.part-tile small,.project-row small{margin-top:.2rem}.side-panel>.actions{margin-bottom:.55rem}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem;align-items:start}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.6rem 0}.form-grid label+label{margin:0}.table-wrap{overflow:auto;margin:.5rem 0 .8rem}table{width:100%;border-collapse:collapse;text-align:left;font-size:.875rem}th,td{border-bottom:1px solid var(--border);padding:.5rem}.table-wrap input{width:6.5rem}.card .split+.actions{margin-top:.65rem}.issues,.history{padding:0;list-style:none}.issues li{border-left:3px solid var(--accent);padding:.45rem .65rem;margin:.55rem 0}.issues .critical{border-color:#ea6374}.issues .warning{border-color:#e8ad55}.issues small{margin:.25rem 0}dl{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.875rem;margin:0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.catalog-filters{display:grid;grid-template-columns:2fr 1fr;gap:1rem}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.9rem}.product h2,.module h2{margin:.45rem 0}.product-art{height:5.5rem;display:grid;place-items:center;background:radial-gradient(ellipse,#4b8de02f,transparent 70%),var(--bg);border:1px solid var(--border);border-radius:.45rem;margin-bottom:.65rem}.product-art{overflow:hidden}.product-art canvas{display:block;width:100%;height:100%;max-height:5.5rem}details{font-size:.9rem;margin:.6rem 0}details dl{margin:.6rem 0}summary{cursor:pointer;color:var(--accent)}.project-row,.history li{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.7rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.history time{color:var(--muted);font-size:.8rem}.score{font-weight:800;font-size:3.3rem;color:var(--accent)}.score span{font-size:1.15rem;color:var(--muted)}.toast{position:fixed;right:1rem;bottom:1rem;max-width:min(440px,calc(100vw - 2rem));z-index:5;background:var(--hover);padding:.8rem 1rem;border:1px solid var(--accent);border-radius:.55rem;box-shadow:0 8px 30px var(--shadow)}.toast.error{border-color:#e96275}
+.installer .section-label{margin-bottom:.45rem}.installer label{margin-bottom:.5rem}.wizard{padding-left:1.6rem;color:var(--muted)}.wizard li{padding:.6rem .4rem}.wizard .current{color:var(--accent);font-weight:700;background:var(--hover);border-radius:.3rem}.wizard .done{color:#28a881}.wizard-nav{margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem}progress{width:100%;accent-color:var(--accent)}.disk-meta{display:flex;justify-content:space-between;gap:.5rem}.disk-map{display:flex;gap:.25rem;min-height:3.2rem;overflow:auto;margin:.5rem 0}.disk-map button{flex-basis:0;min-width:max-content;border-top:3px solid var(--blue)}.desktop{position:relative;min-height:520px;display:flex;flex-direction:column;align-items:center;color:#e9eff9;border:1px solid var(--border);border-radius:.7rem;overflow:hidden;background:radial-gradient(ellipse at 65% 36%,#0d75a5,#06213b 65%)}.desktop.linux{background:radial-gradient(ellipse at 66% 38%,#673960,#2a173f 75%)}.desktop-top,.taskbar{width:100%;padding:.6rem .85rem;background:#101b2be8;display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap}.taskbar{margin-top:auto;justify-content:flex-start}.desktop-window,.start-menu{background:var(--panel);color:var(--text);padding:1rem;border:1px solid var(--border);border-radius:.5rem;box-shadow:0 18px 32px #0008}.desktop-window{width:min(680px,90%);margin:1.5rem auto}.desktop-window pre{overflow:auto;max-height:230px;background:var(--bg);padding:.6rem;white-space:pre-wrap}.start-menu{position:absolute;bottom:3.65rem;left:.65rem;display:grid;gap:.35rem}.desktop form{display:flex;align-items:end;gap:.5rem}.desktop form label{flex:1}
+@media(max-width:1050px){.shell{grid-template-columns:188px minmax(0,1fr)}.workspace{grid-template-columns:minmax(0,1fr)}.header-tools .project-status{max-width:155px}}
+@media(max-width:800px){.shell{grid-template-columns:60px minmax(0,1fr)}.sidebar{padding:.65rem .34rem}.brand{padding:0 0 .9rem;justify-content:center}.brand>div:nth-child(2),.sidebar nav span,.nav-label,.side-footer{display:none}.sidebar nav button{justify-content:center}.lab-grid{grid-template-columns:minmax(0,1fr)}.heading{align-items:flex-start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.viewer{min-height:385px}.header-tools .project-status{display:none}}
+@media(max-width:450px){.heading{display:block}.heading>button{margin-top:.65rem}.viewer canvas{min-height:255px}.form-grid,.catalog-filters{grid-template-columns:1fr}.viewer-foot{flex-wrap:wrap}.surface header{padding:0 .55rem}.surface header button{font-size:.72rem}.taskbar button{font-size:.74rem}}
+@media(prefers-reduced-motion:no-preference){main>*,.toast{animation:appear .19s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style></head><body><div id="app">Cargando laboratorio…</div><script>
+(()=>{
+const moduleRegistry={};
+moduleRegistry.catalog=(()=>{
+const kinds={case:'Gabinete',board:'Placa madre',cpu:'Procesador',paste:'Pasta térmica',cooler:'Refrigeración',ram:'Memoria RAM',psu:'Fuente',disk:'Almacenamiento',gpu:'Gráficos',fan:'Ventilador',monitor:'Monitor',keyboard:'Teclado',mouse:'Ratón',speakers:'Parlantes',nic:'Tarjeta de red'};
+const rows=[
+['case','NZXT','H5 Flow',90,0,{formats:['ATX','mATX','ITX'],gpu:365,height:165}],
+['case','Fractal','Pop Mini Air',80,0,{formats:['mATX','ITX'],gpu:365,height:170}],
+['case','Cooler Master','NR200',99,0,{formats:['ITX'],gpu:330,height:155}],
+['board','ASUS','TUF B650-PLUS',210,40,{socket:'AM5',chip:'B650',format:'ATX',ddr:5,cap:128,mhz:5600,slots:4,sata:4,m2:['NVMe'],pcie:2,bios:2}],
+['board','MSI','PRO B760M-A DDR4',139,35,{socket:'LGA1700',chip:'B760',format:'mATX',ddr:4,cap:128,mhz:4800,slots:4,sata:4,m2:['NVMe'],pcie:2,bios:2}],
+['board','Gigabyte','A620I AX',150,35,{socket:'AM5',chip:'A620',format:'ITX',ddr:5,cap:96,mhz:5200,slots:2,sata:2,m2:['NVMe'],pcie:1,bios:1}],
+['board','ASUS','PRIME B550M-A',110,34,{socket:'AM4',chip:'B550',format:'mATX',ddr:4,cap:128,mhz:3200,slots:4,sata:4,m2:['NVMe','SATA'],pcie:2,bios:1}],
+['board','ASRock','H97M Pro4',60,30,{socket:'LGA1150',chip:'H97',format:'mATX',ddr:3,cap:32,mhz:1600,slots:4,sata:6,m2:['SATA','NVMe'],pcie:2,bios:1}],
+...[
+['i3-12100','LGA1700',58,1],['i5-13400','LGA1700',65,1],['i7-14700','LGA1700',219,3],['i9-14900K','LGA1700',253,3],['i5-4590','LGA1150',84,1]
+].map(([model,socket,w,bios],i)=>['cpu','Intel','Core '+model,85+i*65,w,{socket,bios,video:true}]),
+...[
+['3 8300G','AM5',65,3,true],['5 5600','AM4',65,1,false],['5 7600','AM5',65,1,true],['7 7700X','AM5',105,1,true],['9 9900X','AM5',120,3,true]
+].map(([model,socket,w,bios,video],i)=>['cpu','AMD','Ryzen '+model,115+i*73,w,{socket,bios,video}]),
+...[3,4,5].flatMap(ddr=>[4,8,16,32,64].filter(gb=>ddr===3?gb<=8:ddr===4?gb<=32:gb>=8).map(gb=>['ram','Kingston',gb+' GB DDR'+ddr,gb*3,5,{ddr,gb,mhz:{3:1600,4:3200,5:5600}[ddr]}])),
+['gpu','NVIDIA','GeForce GTX 1650',140,75,{length:170,vram:4,pins:0}],
+['gpu','NVIDIA','GeForce RTX 4070',495,200,{length:300,vram:12,pins:1}],
+['gpu','AMD','Radeon RX 7900 XTX',850,355,{length:344,vram:24,pins:3}],
+['disk','Seagate','HDD BarraCuda 1 TB',48,8,{bus:'SATA',gb:1000}],
+['disk','Crucial','SSD MX500 500 GB',49,4,{bus:'SATA',gb:500}],
+['disk','Kingston','SSD M.2 SATA 480 GB',45,4,{bus:'M.2',protocol:'SATA',gb:480}],
+['disk','Samsung','SSD 990 PRO 1 TB',105,7,{bus:'M.2',protocol:'NVMe',gb:1000}],
+...[300,450,650,850,1200].map((capacity,i)=>['psu','Corsair','Fuente '+capacity+' W',37+i*39,0,{capacity,pins:[0,1,2,3,4][i],rating:['Bronze','Bronze','Silver','Gold','Platinum'][i],modular:i>=2}]),
+['cooler','AMD','Wraith Stealth',21,3,{height:54,sockets:['AM4','AM5'],tdp:65}],
+['cooler','Noctua','NH-U12S',70,4,{height:158,sockets:['AM5','AM4','LGA1700','LGA1150'],tdp:160}],
+['cooler','Arctic','Liquid Freezer 240',98,12,{height:65,sockets:['AM5','AM4','LGA1700'],tdp:260}],
+['paste','Arctic','MX-4',6,0,{}],['fan','Arctic','P12 PWM',9,3,{}],['monitor','LG','24 IPS',109,0,{}],['keyboard','Logitech','K120',14,0,{}],['mouse','Logitech','M90',9,0,{}],['speakers','Creative','Pebble',24,0,{}],['nic','TP-Link','TG-3468',16,3,{}]
+];
+const catalog=rows.map(([kind,maker,model,price,watts,spec])=>({id:kind+'-'+model.toLowerCase().replace(/[^a-z0-9]+/g,'-'),kind,maker,model,price,watts,spec}));
+const parts=Object.fromEntries(catalog.map(p=>[p.id,p]));
+const cables=[
+['atx','ATX 24 pines','Fuente','ATX_PWR','psu','board'],['eps','EPS CPU','Fuente','CPU_PWR','psu','board'],['pcie','PCIe GPU','Fuente','GPU_PWR','psu','gpu'],['sata','SATA datos','SATA_MB','SATA_DISCO','board','disk'],['sataPower','SATA alimentación','Fuente','SATA_PWR','psu','disk'],['cpuFan','CPU FAN','Disipador','CPU_FAN','cooler','board'],['sysFan','SYS FAN','Ventilador','SYS_FAN','fan','board'],
+...['POWER SW','RESET SW','HDD LED','POWER LED','USB frontal','HD AUDIO'].map((label,i)=>[['power','reset','hddLed','powerLed','usb','audio'][i],label,'Gabinete',['PWR_SW','RESET_SW','HDD_LED','PWR_LED','USB_F','AAFP'][i],'case','board']),
+['hdmi','HDMI','Salida de video','HDMI IN','board','monitor'],['dp','DisplayPort','Salida de video','DP IN','board','monitor'],['lan','Ethernet','Red','RJ45','case','board']];
+const systems=[
+['w7','Windows 7','windows',2,32,'Práctica con sistema heredado'],['w10','Windows 10','windows',2,32,'Práctica con edición 22H2'],['w11','Windows 11','windows',4,64,'UEFI · Secure Boot · TPM 2.0'],['ubuntu','Ubuntu','linux',4,25,''],['mint','Linux Mint','linux',2,20,''],['debian','Debian','linux',2,15,''],['fedora','Fedora','linux',4,40,''],['server','Windows Server','windows',2,32,'Edición educativa genérica']
+].map(([id,name,family,ram,gb,note])=>({id,name,family,ram,gb,note}));
+return {kinds,catalog,parts,cables,systems};
+})();
+moduleRegistry.engine=(()=>{
+const {catalog,parts,cables,systems}=moduleRegistry.catalog;
+const slots={case:'Gabinete',board:'Placa madre',cpu:'Socket de CPU',paste:'Superficie de CPU',cooler:'Disipador',ram1:'DIMM A2',ram2:'DIMM B2',ram3:'DIMM A1',ram4:'DIMM B1',psu:'Bahía de fuente',disk1:'Unidad 1',disk2:'Unidad 2',gpu:'PCIe x16',fan:'Ventilador de chasis',monitor:'Monitor',keyboard:'Teclado',mouse:'Ratón',speakers:'Parlantes',nic:'PCIe x1'};
+const kindOf=slot=>slot.replace(/\d+$/,'');
+const defaults=()=>({boot:'USB',mode:'UEFI',secure:true,tpm:true,sata:'AHCI',virtual:false,profile:false,revision:2});
+const fresh=(name='Estación de práctica')=>({id:crypto.randomUUID(),name,hardware:{case:catalog[0].id},wires:{},bios:defaults(),open:true,mode:'guided',prices:{},currency:'USD',activity:[],errors:0,started:Date.now(),diagnosed:[],vm:{source:'preset',ram:8,gb:256,scheme:'GPT',parts:[],installed:[],fs:{'/':['Documentos'], '/Documentos':[]},cwd:'/'},setup:{id:'w11',step:0,usbMode:'UEFI',scheme:'GPT',options:{}},post:null});
+const components=p=>Object.entries(p.hardware).flatMap(([slot,id])=>parts[id]?[{...parts[id],slot}]:[]);
+const watts=p=>components(p).reduce((sum,x)=>sum+x.watts,0);
+const recommended=p=>Math.ceil(watts(p)*1.25/50)*50;
+function issues(p){
+ const get=s=>parts[p.hardware[s]]?.spec;
+ const b=get('board'),c=get('cpu'),g=get('gpu'),ps=get('psu'),box=get('case'),cool=get('cooler');
+ const ram=components(p).filter(x=>x.kind==='ram'), disks=components(p).filter(x=>x.kind==='disk');
+ const list=[];
+ const add=(condition,id,detail,fix,level='critical')=>{if(condition)list.push({id,detail,fix,level})};
+ add(b&&c&&b.socket!==c.socket,'socket','El socket de CPU y placa no coincide.','Selecciona una CPU '+b?.socket+'.');
+ add(b&&c&&Math.max(b.bios,c.bios)>p.bios.revision,'bios','La revisión de BIOS es insuficiente.','Actualiza la BIOS desde el módulo de firmware.');
+ add(b&&ram.some(x=>x.spec.ddr!==b.ddr),'ddr','La generación DDR no coincide.','Utiliza módulos DDR'+b?.ddr+'.');
+ add(b&&(ram.length>b.slots||ram.some(x=>Number(x.slot.slice(-1))>b.slots)||ram.reduce((s,x)=>s+x.spec.gb,0)>b.cap),'ram','Se superaron las ranuras o la capacidad máxima.','Usa menos módulos o una placa con mayor capacidad.');
+ add(b&&ram.some(x=>x.spec.mhz>b.mhz),'mhz','La frecuencia nominal supera el perfil admitido.','Desactiva XMP/EXPO para usar una frecuencia segura.','warning');
+ add(b&&box&&!box.formats.includes(b.format),'format','La placa no cabe en el gabinete.','Usa un gabinete compatible con '+b?.format+'.');
+ add(g&&box&&g.length>box.gpu,'gpu','La tarjeta gráfica excede la longitud disponible.','Utiliza una tarjeta más corta.');
+ add(cool&&box&&cool.height>box.height,'height','El disipador supera la altura del gabinete.','Selecciona un disipador de menor altura.');
+ add(cool&&c&&!cool.sockets.includes(c.socket),'mount','El disipador no admite el socket.','Cambia el sistema de refrigeración.');
+ add(cool&&c&&cool.tdp<parts[p.hardware.cpu].watts,'thermal','El disipador podría ser insuficiente bajo carga.','Instala un disipador de mayor capacidad.','warning');
+ add(ps&&watts(p)>ps.capacity,'watts','El consumo supera la capacidad de la fuente.','Instala una fuente de mayor potencia.');
+ add(ps&&watts(p)<=ps.capacity&&recommended(p)>ps.capacity,'reserve','La fuente tiene poco margen de potencia.','Considera una fuente de '+recommended(p)+' W.','recommendation');
+ add(ps&&g&&g.pins>ps.pins,'pins','Faltan conectores PCIe en la fuente.','Elige una fuente con suficientes conectores.');
+ add(b&&p.hardware.nic&&g&&b.pcie<2,'pcie','No hay ranura adicional para la tarjeta de red.','Retira la tarjeta de red o cambia la placa.');
+ add(b&&disks.some(x=>x.spec.bus==='M.2'&&!b.m2.includes(x.spec.protocol)),'m2','El protocolo M.2 no está admitido.','Utiliza una unidad compatible.');
+ add(b&&disks.filter(x=>x.spec.bus==='SATA').length>b.sata,'sata','No hay suficientes puertos SATA.','Retira una unidad SATA.');
+ return list;
+}
+function mount(p,slot,id){
+ if(!slots[slot]||parts[id]?.kind!==kindOf(slot)||(!p.open&&!['case','monitor','keyboard','mouse','speakers'].includes(slot)))return 'Abre el gabinete y elige un anclaje para esa pieza.';
+ if(p.mode==='guided'&&({cpu:!p.hardware.board,paste:!p.hardware.cpu,cooler:!p.hardware.cpu||!p.hardware.paste,ram:!p.hardware.board,gpu:!p.hardware.board,nic:!p.hardware.board}[kindOf(slot)]))return 'Instala primero el componente de soporte: placa, procesador o pasta térmica según el anclaje.';
+ const candidate={...p,hardware:{...p.hardware,[slot]:id}};
+ const existing=new Set(issues(p).map(x=>x.id));
+ const invalid=issues(candidate).find(x=>x.level==='critical'&&!existing.has(x.id));
+ if(p.mode==='guided'&&invalid)return invalid.detail+' '+invalid.fix;
+ if(p.hardware[slot]!==id)disconnect(p,slot);
+ p.hardware=candidate.hardware;p.post=null;return '';
+}
+function disconnect(p,slot){
+ for(const [id,,, ,a,b] of cables)if([a,b].includes(kindOf(slot)))delete p.wires[id];
+}
+function remove(p,slot){
+ if(!p.open&&!['case','monitor','keyboard','mouse','speakers'].includes(slot))return 'Abre el gabinete para retirar la pieza.';
+ disconnect(p,slot);delete p.hardware[slot];p.post=null;return '';
+}
+function connect(p,id,port){
+ const cable=cables.find(x=>x[0]===id);
+ if(!cable||port!==cable[3])return 'El conector no corresponde a ese puerto.';
+ const available=components(p).map(x=>x.kind);
+ if(!cable.slice(4).every(x=>available.includes(x)))return 'Instala los componentes de ambos extremos.';
+ if(['sata','sataPower'].includes(id)&&!components(p).some(x=>x.kind==='disk'&&x.spec.bus==='SATA'))return 'Instala una unidad SATA.';
+ p.wires[id]=true;p.post=null;return '';
+}
+function post(p){
+ const fail=(stage,reason,beeps)=>({ok:false,stage,reason,beeps});
+ if(!p.hardware.psu||!p.wires.power||!p.wires.atx)return fail('Alimentación','Comprueba la fuente, ATX y POWER SW.',0);
+ if(!p.hardware.cpu||!p.wires.eps)return fail('CPU','Procesador ausente o cable EPS sin conectar.',0);
+ const critical=issues(p).find(x=>x.level==='critical');
+ if(critical)return fail('Compatibilidad',critical.detail,3);
+ if(!components(p).some(x=>x.kind==='ram'))return fail('Memoria','No se detectó RAM.',3);
+ if(!p.hardware.paste||!p.hardware.cooler||!p.wires.cpuFan)return fail('Refrigeración','Comprueba la pasta térmica, el disipador y CPU FAN.',2);
+ const cpu=parts[p.hardware.cpu];
+ if(!p.hardware.monitor||!(p.wires.hdmi||p.wires.dp)||(!cpu.spec.video&&!p.hardware.gpu)||parts[p.hardware.gpu]?.spec.pins&&!p.wires.pcie)return fail('Vídeo','Comprueba la tarjeta gráfica, su alimentación y la conexión del monitor.',1);
+ return {ok:true,stage:'POST completo',reason:!p.hardware.disk1&&!p.hardware.disk2?'Sin unidades de arranque detectadas.':'Firmware listo.',beeps:1};
+}
+function machine(p){
+ if(p.vm.source!=='assembled')return {ram:p.vm.ram,gb:p.vm.gb};
+ const entries=components(p);
+ return {ram:entries.filter(x=>x.kind==='ram').reduce((s,x)=>s+x.spec.gb,0),gb:entries.filter(x=>x.kind==='disk'&&(x.spec.bus==='M.2'||p.wires.sata&&p.wires.sataPower)).reduce((s,x)=>s+x.spec.gb,0)};
+}
+function bootCheck(p){
+ const os=systems.find(x=>x.id===p.setup.id), {ram,gb}=machine(p);
+ if(p.vm.source==='assembled'&&!post(p).ok)return 'La computadora ensamblada debe superar el POST.';
+ if(ram<os.ram||gb<os.gb)return 'Este sistema requiere '+os.ram+' GB de RAM y '+os.gb+' GB de disco.';
+ if(p.bios.boot!=='USB'||!p.setup.inserted)return 'Inserta el USB y selecciona USB como primera opción de arranque.';
+ if(p.bios.mode!==p.setup.usbMode)return 'El modo de firmware no coincide con el USB.';
+ if((p.setup.usbMode==='UEFI')!==(p.setup.scheme==='GPT'))return 'Usa GPT para UEFI o MBR para Legacy en este simulador.';
+ if(os.id==='w11'&&!(p.bios.mode==='UEFI'&&p.bios.tpm&&p.bios.secure))return 'Windows 11 requiere UEFI, TPM 2.0 y Secure Boot en esta práctica.';
+ if(os.id==='w7'&&p.bios.secure)return 'Desactiva Secure Boot para esta práctica con Windows 7.';
+ return '';
+}
+function partition(p,{id,size,fs,role,format=false}){
+ const vm=p.vm, old=vm.parts.find(x=>x.id===id);
+ if(!Number.isFinite(size)||size<=0||vm.parts.filter(x=>x.id!==id).reduce((s,x)=>s+x.size,0)+size>machine(p).gb)return 'La capacidad supera el espacio disponible o es inválida.';
+ if(vm.scheme==='MBR'&&!old&&vm.parts.length>=4)return 'MBR admite hasta cuatro particiones primarias.';
+ if(role==='EFI'&&(vm.scheme!=='GPT'||fs!=='FAT32'||size<0.1))return 'EFI requiere GPT, FAT32 y al menos 100 MB.';
+ if(old?.used&&!format&&(old.used>size||old.fs!==fs||old.role!==role))return 'Mantén el formato, el rol y el espacio utilizado por el sistema instalado.';
+ if(role==='Swap'&&fs!=='Swap'||fs==='Swap'&&role!=='Swap')return 'Usa el sistema de archivos Swap únicamente con el rol Swap.';
+ if(format&&old)vm.installed=vm.installed.filter(x=>x.partition!==id);
+ const next={id:old?.id||crypto.randomUUID(),size,fs,role,used:format?0:old?.used||0};
+ vm.parts=old?vm.parts.map(x=>x.id===id?next:x):[...vm.parts,next];return '';
+}
+function targetCheck(p,id){
+ const os=systems.find(x=>x.id===p.setup.id),part=p.vm.parts.find(x=>x.id===id);
+ if(!part||part.size<os.gb||part.role==='EFI'||part.used)return 'Selecciona una partición libre con espacio suficiente.';
+ if(part.fs!==(os.family==='windows'?'NTFS':'EXT4'))return 'El sistema de archivos de destino no corresponde al instalador.';
+ if((p.bios.mode==='UEFI')!==(p.vm.scheme==='GPT'))return 'El esquema del disco de destino debe coincidir con el modo de firmware.';
+ if(p.bios.mode==='UEFI'&&!p.vm.parts.some(x=>x.role==='EFI'&&x.fs==='FAT32'))return 'Crea una partición EFI FAT32 para el arranque UEFI.';
+ return '';
+}
+function install(p,id,user){
+ const error=targetCheck(p,id);if(error)return error;
+ if(!user.trim())return 'Introduce un nombre de usuario.';
+ const os=systems.find(x=>x.id===p.setup.id);
+ p.vm.parts.find(x=>x.id===id).used=os.gb;
+ p.vm.installed.push({system:os.id,partition:id,user});p.bios.boot='Disco';return '';
+}
+function score(p){
+ const minutes=Math.floor((Date.now()-p.started)/60000);
+ const entries=[['Piezas instaladas',Math.min(20,Object.keys(p.hardware).length*2)],['Compatibilidad',Math.max(0,15-5*issues(p).filter(x=>x.level==='critical').length)*(p.hardware.cpu&&p.hardware.board?1:0)],['Cableado',Math.min(15,Object.keys(p.wires).length*2)],['POST',post(p).ok?15:0],['Firmware',p.activity.some(x=>x.text==='Firmware guardado')?10:0],['Instalación',p.vm.installed.length?15:0],['Diagnóstico',Math.min(5,p.diagnosed.length)],['Tiempo',Math.max(0,5-Math.floor(minutes/15))]];
+ return {entries,minutes,total:Math.max(0,entries.reduce((s,x)=>s+x[1],0)-Math.min(20,p.errors*2))};
+}
+return {slots,kindOf,defaults,fresh,components,watts,recommended,issues,mount,remove,connect,post,machine,bootCheck,partition,targetCheck,install,score};
+})();
+moduleRegistry.scene=(()=>{
+const {kindOf,slots}=moduleRegistry.engine;
+const anchors={board:[0,.2,-.45],cpu:[-.46,.68,-.30],paste:[-.46,.68,-.17],cooler:[-.46,.68,.03],ram1:[.18,.64,-.27],ram2:[.30,.64,-.27],ram3:[.42,.64,-.27],ram4:[.54,.64,-.27],gpu:[-.04,-.18,-.12],psu:[.52,-.86,-.10],disk1:[.48,.10,-.25],disk2:[.47,-.51,-.11],fan:[-.92,.72,-.04],monitor:[2.05,.43,-.12],keyboard:[1.9,-1.05,.53],mouse:[2.63,-1.02,.54],speakers:[2.9,-.71,-.12],nic:[-.15,-.46,-.20],case:[0,0,.57]};
+const palette={case:'#273445',board:'#164b4c',cpu:'#98aabe',paste:'#d6e1e9',cooler:'#516c80',ram:'#23609c',psu:'#323d50',disk:'#334f75',gpu:'#354354',fan:'#246271',monitor:'#233849',keyboard:'#273347',mouse:'#334457',speakers:'#383d49',nic:'#146156'};
+function drawScene(canvas,p,ui,select,drop,power){
+ const ctx=canvas.getContext('2d');if(!ctx)return ()=>{};
+ let hits=[], drag, active=true, frame, last=0, fps=0, animation=ui.snap;
+ const view=ui.view;
+ function render(time){
+ if(!active)return;
+ if(!ui.thumbnail&&time-last<1000/(ui.quality==='Baja'?30:60)){frame=requestAnimationFrame(render);return}
+ fps=Math.round(1000/(time-last));last=time;
+ const ratio=Math.min(devicePixelRatio,{Baja:1,Media:1.25,Alta:1.75,Ultra:2}[ui.quality]||1);
+ const width=Math.round(canvas.clientWidth*ratio),height=Math.round(canvas.clientHeight*ratio);
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ if(!width||!height){frame=requestAnimationFrame(render);return}
+ const cx=width*.49+view.panX*ratio,cy=height*.47+view.panY*ratio,scale=Math.min(width*.29,height*.32)*view.zoom;
+ const ca=Math.cos(view.yaw),sa=Math.sin(view.yaw),cb=Math.cos(view.pitch),sb=Math.sin(view.pitch);
+ function project([x,y,z]){
+ const a=ca*x+sa*z,b=ca*z-sa*x,d=sb*y+cb*b,k=scale*5.4/(5.4-d);
+ return [cx+a*k,cy-(cb*y-sb*b)*k,d];
+ }
+ const faces=[];
+ function box(x,y,z,w,h,d,color,alpha=1,spin=0){
+ const verts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a,b,c])=>{
+ const X=a*w/2,Y=b*h/2;return project([x+X*Math.cos(spin)-Y*Math.sin(spin),y+X*Math.sin(spin)+Y*Math.cos(spin),z+c*d/2]);
+ });
+ for(const [indexes,shade] of [[[0,3,2,1],.75],[[4,5,6,7],1],[[0,4,7,3],.7],[[1,2,6,5],.87],[[3,7,6,2],1.17],[[0,1,5,4],.55]]){
+ const f=indexes.map(i=>verts[i]);if((f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[1][1]-f[0][1])*(f[2][0]-f[0][0])>=0)continue;
+ faces.push({f,depth:f.reduce((s,v)=>s+v[2],0)/4,color,shade,alpha});
+ }
+ }
+ const lit=p.post&&(p.post.stage!=='Alimentación');
+ function fan(x,y,z,r){
+ box(x,y,z,r*2,r*2,.055,'#1b2836');box(x,y,z+.047,r*.43,r*.43,.09,lit?'#51e7fc':'#798d9e');
+ for(let i=0;i<(ui.quality==='Baja'?5:9);i++){const a=i*Math.PI*2/(ui.quality==='Baja'?5:9)+(lit?time/100:0);box(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,z+.05,r*.67,r*.20,.06,lit?'#29a7c4':'#536c80',1,a+.55)}
+ }
+ function model(kind,[x,y,z],a=0){
+ const c=palette[kind];
+ if(kind==='case'){
+ box(x,y-1,z,2.18,.11,1.13,'#46596d');box(x,y+1,z,2.18,.075,1.13,'#40536a');
+ for(const a of [-1.05,1.05])for(const b of [-.54,.54])box(x+a,y,z+b,.065,2.04,.065,'#60788b');
+ box(x,y,z-.56,2.14,2.05,.055,'#2b3d50');
+ }else if(kind==='board'){
+ box(x,y,z,1.43,1.86,.065,c);
+ for(let i=0;i<8;i++){box(x-.53+i*.15,y+.71,z+.045,.018,.25,.014,'#418d84');box(x-.52+i*.14,y-.73,z+.047,.07,.075,.026,'#73848e')}
+ box(x-.46,y+.48,z+.055,.35,.35,.055,'#788c95');
+ for(let i=0;i<4;i++)box(x+.18+i*.12,y+.38,z+.053,.048,.60,.045,'#101925');
+ for(let i=0;i<3;i++)box(x-.16,y-.38-i*.14,z+.06,.84,.038,.045,'#a5b4bc');
+ for(let i=0;i<3;i++)box(x-.72,y+.62-i*.17,z+.11,.14,.115,.21,'#97aeba');
+ box(x+.36,y-.49,z+.095,.33,.28,.14,'#30405b');
+ }else if(kind==='gpu'){
+ box(x,y,z,.98,.20,.42,c,1,a);box(x,y-.085,z,.88,.036,.44,'#167265',1,a);
+ for(let i=0;i<3;i++)fan(x-.31+i*.31,y,z+.22,.092);
+ box(x-.48,y,z,.058,.35,.44,'#96a5ac',1,a);
+ }else if(kind==='cooler'){
+ box(x,y-.08,z,.38,.31,.30,c,1,a);
+ for(let i=0;i<9;i++)box(x,y-.15+i*.045,z+.03,.43,.025,.42,'#718999',1,a);
+ fan(x,y+.01,z+.27,.21);
+ }else if(kind==='ram'){
+ box(x,y,z,.078,.61,.135,c,1,a);
+ for(let i=0;i<6;i++)box(x,y-.23+i*.09,z+.075,.052,.057,.02,'#14283b',1,a);
+ box(x+.049,y,z,.018,.56,.034,'#d5a35f',1,a);
+ }else if(kind==='psu'){
+ box(x,y,z,.76,.36,.61,c,1,a);fan(x,y,z+.32,.145);
+ for(let i=0;i<4;i++)box(x-.28+i*.18,y-.13,z+.33,.07,.043,.045,'#0d1621');
+ }else if(kind==='cpu'||kind==='paste'){
+ box(x,y,z,kind==='cpu'?.29:.19,kind==='cpu'?.29:.15,.04,c,1,a);
+ if(kind==='cpu'){box(x,y,z+.026,.23,.23,.026,'#ced9dd',1,a);for(let i=0;i<8;i++)box(x-.10+i*.028,y-.132,z+.024,.013,.017,.013,'#d8a15f')}
+ }else if(kind==='fan')fan(x,y,z,.25);
+ else if(kind==='monitor'){
+ box(x,y,z,.98,.64,.08,c);box(x,y,z+.045,.90,.55,.019,p.post?.ok?'#11637d':'#101c2a');box(x,y-.46,z,.08,.32,.06,c);box(x,y-.61,z,.45,.04,.26,c);
+ }else if(kind==='keyboard'){
+ box(x,y,z,.82,.05,.29,c);
+ for(let i=0;i<36;i++)box(x-.35+(i%12)*.062,y+.03,z-.08+Math.floor(i/12)*.074,.049,.019,.052,'#5c7388');
+ }else {
+ const dims={disk:[.32,.18,.22],mouse:[.15,.10,.22],speakers:[.18,.36,.17],nic:[.38,.10,.22]}[kind]||[.2,.2,.2];
+ box(x,y,z,...dims,c,1,a);box(x,y,z+dims[2]*.53,dims[0]*.62,dims[1]*.52,.017,'#65849b',1,a);
+ }
+ }
+ const bg=ctx.createRadialGradient(width*.55,height*.46,0,width*.55,height*.46,width*.74);bg.addColorStop(0,'#20354d');bg.addColorStop(1,'#09111d');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+ ctx.lineWidth=ratio;ctx.strokeStyle='#263c51';
+ if(!ui.thumbnail)for(let i=-8;i<=8;i++){for(const [a,b] of [[[i*.35,-1.22,-3],[i*.35,-1.22,3]],[[-3,-1.22,i*.35],[3,-1.22,i*.35]]]){const u=project(a),v=project(b);ctx.beginPath();ctx.moveTo(...u.slice(0,2));ctx.lineTo(...v.slice(0,2));ctx.stroke()}}
+ hits=[];
+ const isolated=ui.isolate&&ui.slot;
+ if(!isolated){
+ if(ui.shadows)box(0,-1.21,0,3.8,.024,2.5,'#101722',.75);
+ if(p.hardware.case){
+ box(0,-1.08,0,2.18,.11,1.13,'#46596d');box(0,1.13,0,2.18,.075,1.13,'#40536a');
+ box(0,0,-.56,2.14,2.13,.055,'#2b3d50',ui.glass?.23:1);
+ for(const x of [-1.05,1.05])for(const z of [-.54,.54])box(x,0,z,.065,2.18,.065,'#60788b');
+ if(!p.open)box(0,0,.57,2.12,2.16,.04,'#82b5c4',ui.glass?.22:.91);
+ box(.81,1.11,.60,.13,.12,.10,lit?'#4cf8ee':'#5e9cae');hits.push({slot:'power',point:project([.81,1.11,.66]),r:20});
+ }
+ box(-1.65,-1.12,.53,.08,.08,.49,'#6d7d87');box(-1.65,-1.12,.80,.12,.12,.22,'#4081b2');box(-1.92,-1.13,.44,.28,.08,.37,'#324e65');
+ }
+ const nudges={gpu:[.0,-.10,.69],cpu:[-.19,.25,.52],cooler:[-.39,.40,.83],board:[-.63,.08,-.10],ram:[.52,.42,.51],psu:[.51,-.15,.51],disk:[.70,-.16,.17]};
+ for(const [slot,xyz] of Object.entries(anchors)){
+ if((isolated&&slot!==ui.slot)||slot==='case'&&!isolated)continue;
+ const kind=kindOf(slot),[x,y,z]=isolated?[0,.13,0]:xyz;
+ let pos=ui.explode&&!isolated?xyz.map((v,i)=>v+(nudges[kind]?.[i]||0)):[x,y,z];
+ if(animation?.slot===slot&&p.hardware[slot]){
+ const t=Math.max(0,1-(time-animation.time)/430);pos=[pos[0],pos[1]+t*t*.38,pos[2]+t*t*.68];
+ if(!t)animation=null;
+ }
+ if(p.hardware[slot]||isolated)model(kind,pos,slot===ui.slot?ui.rotate:0);
+ if(p.hardware[slot]||kind===kindOf(ui.slot))hits.push({slot,point:project(pos),r:slot==='board'?48:20});
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(const {f,color,shade,alpha} of faces){
+ const hex=parseInt(color.slice(1),16),rgb=[hex>>16,(hex>>8)&255,hex&255].map(v=>Math.min(255,Math.round(v*shade)));
+ ctx.fillStyle='rgba('+rgb.join(',')+','+alpha+')';ctx.beginPath();f.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
+ }
+ if(!isolated){
+ const destinations={atx:'board',eps:'cpu',pcie:'gpu',sata:'disk1',sataPower:'disk1',cpuFan:'cooler',sysFan:'fan',power:'case',reset:'case',hddLed:'case',powerLed:'case',usb:'case',audio:'case',hdmi:'monitor',dp:'monitor',lan:'nic'};
+ for(const [i,id] of Object.keys(p.wires).entries()){
+ const src=project(i%2?anchors.board:anchors.psu),dst=project(anchors[destinations[id]]||anchors.board),joint=project([.68+(i%4)*.10,-.43,.40]);
+ ctx.strokeStyle=['#208fab','#9575da','#456b9a'][i%3];ctx.lineWidth=2.5*ratio;ctx.beginPath();ctx.moveTo(src[0],src[1]);ctx.bezierCurveTo(joint[0],joint[1]+i*ratio,joint[0],joint[1]-i*ratio,dst[0],dst[1]);ctx.stroke();
+ }
+ }
+ const selected=hits.find(x=>x.slot===ui.slot);
+ if(selected&&p.mode!=='exam'&&!ui.thumbnail){const [x,y]=selected.point;ctx.strokeStyle='#64eaff';ctx.lineWidth=1.5*ratio;ctx.setLineDash([4*ratio,4*ratio]);ctx.beginPath();ctx.ellipse(x,y,16*ratio,11*ratio,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#d5f6ff';ctx.font=12*ratio+'px system-ui';ctx.fillText(slots[ui.slot],x+20*ratio,y-12*ratio)}
+ if(ui.fps){ctx.font=13*ratio+'px monospace';ctx.fillStyle='#71e4f3';ctx.fillText(fps+' FPS',12*ratio,22*ratio);}
+ if(!ui.thumbnail)frame=requestAnimationFrame(render);
+ }
+ if(ui.thumbnail){render(1000);return ()=>{};}
+ const at=e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height,ratio=canvas.width/r.width;return hits.filter(h=>Math.hypot(x-h.point[0],y-h.point[1])<h.r*ratio).sort((a,b)=>Math.hypot(x-a.point[0],y-a.point[1])-Math.hypot(x-b.point[0],y-b.point[1]))[0]?.slot};
+ canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,dx:0,dy:0,pan:ui.pan||e.shiftKey||e.button===2};canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.dx+=Math.abs(dx);drag.dy+=Math.abs(dy);if(drag.pan){view.panX+=dx;view.panY+=dy}else{view.yaw+=dx*.009;view.pitch=Math.max(-1.45,Math.min(1.45,view.pitch+dy*.009))}};
+ canvas.onpointerup=e=>{if(drag&&drag.dx+drag.dy<7){const slot=at(e);if(slot==='power')power();else if(slot)select(slot)}drag=null};
+ canvas.onpointercancel=()=>{drag=null};
+ canvas.oncontextmenu=e=>e.preventDefault();
+ canvas.onwheel=e=>{e.preventDefault();view.zoom=Math.min(2.7,Math.max(.5,view.zoom*Math.exp(-e.deltaY*.001)))};
+ canvas.ondragover=e=>e.preventDefault();
+ canvas.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');const slot=at(e);if(slot&&slot!=='power'&&kindOf(slot)===kindOf(ui.slot))drop(id,slot)};
+ frame=requestAnimationFrame(render);
+ return ()=>{active=false;cancelAnimationFrame(frame)};
+}
+return {drawScene};
+})();
+moduleRegistry.install=(()=>{
+const {systems}=moduleRegistry.catalog;
+const {bootCheck,machine,partition,targetCheck,install}=moduleRegistry.engine;
+const format=n=>n>=1000?n/1000+' TB':n<1?Math.round(n*1024)+' MB':n+' GB';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(label,act,value='',cls='')=>'<button class="'+cls+'" data-act="'+act+'" data-value="'+esc(value)+'">'+label+'</button>';
+const options=(values,selected)=>values.map(x=>{const [value,label]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(value)+'" '+(String(value)===String(selected)?'selected':'')+'>'+esc(label)+'</option>'}).join('');
+const field=(label,name,values,value)=>'<label>'+label+'<select data-field="'+name+'">'+options(values,value)+'</select></label>';
+const input=(label,name,value,extra='')=>'<label>'+label+'<input data-field="'+name+'" value="'+esc(value)+'" '+extra+'></label>';
+const card=(title,content)=>'<section class="card"><h2>'+title+'</h2>'+content+'</section>';
+const bootSources=[['preset','Estación preconfigurada'],['assembled','Equipo ensamblado'],['custom','Estación personalizada']];
+const windows=['Arranque desde el USB','Idioma, región y teclado','Edición y clave de producto','Términos y tipo de instalación','Disco y particiones','Copia y características','Usuario y privacidad','Escritorio'];
+const linux=['Arranque desde el USB','Sesión Live e idioma','Teclado y red','Tipo de instalación','Disco y particiones','Paquetes y GRUB','Usuario y zona horaria','Escritorio'];
+function diskPanel(p,ui,installer=false){
+ const gb=machine(p).gb,free=gb-p.vm.parts.reduce((s,x)=>s+x.size,0),sel=p.vm.parts.find(x=>x.id===ui.partition);
+ return '<div class="disk-meta"><strong>Disco virtual 0</strong><span>'+format(gb)+' · '+p.vm.scheme+'</span></div><div class="disk-map">'+p.vm.parts.map(x=>'<button title="'+x.role+'" class="'+(ui.partition===x.id?'selected':'')+'" style="flex-grow:'+x.size+'" data-act="partition-select" data-value="'+x.id+'">'+x.fs+' '+format(x.size)+'</button>').join('')+(free>0?'<button style="flex-grow:'+free+'" data-act="partition-select">Libre '+format(free)+'</button>':'')+'</div>'+field('Esquema del disco','vm.scheme',['GPT','MBR'],p.vm.scheme)+
+ '<div class="form-grid">'+input('Tamaño en GB','partition.size',ui.diskDraft.size,'type="number" min="0.1" step="0.1"')+field('Sistema de archivos','partition.fs',['NTFS','FAT32','exFAT','EXT4','Swap'],ui.diskDraft.fs)+field('Uso','partition.role',['Sistema','EFI','Raíz','Home','Swap','Datos'],ui.diskDraft.role)+'</div><div class="actions">'+btn(sel?'Cambiar tamaño':'Crear partición','partition-save')+(sel?btn('Formatear','partition-format')+btn('Eliminar','partition-delete','','danger'):'')+(installer?btn('Particionado automático','partition-auto'):'')+'</div>';
+}
+function installer(p,ui){
+ const s=p.setup,o=s.options,os=systems.find(x=>x.id===s.id),win=os.family==='windows',steps=win?windows:linux,step=s.step;
+ const f=(label,name,values,def)=>field(label,'setup.opt.'+name,values,o[name]??def);
+ const t=(label,name,def='')=>input(label,'setup.opt.'+name,o[name]??def);
+ const hw=machine(p);
+ const panels=[
+ ()=>field('Computadora virtual','vm.source',bootSources,p.vm.source)+(p.vm.source==='custom'?'<div class="form-grid">'+input('Memoria RAM (GB)','vm.ram',p.vm.ram,'type="number" min="1" max="256"')+input('Disco (GB)','vm.gb',p.vm.gb,'type="number" min="8" max="8192"')+'</div>':'')+
+ '<p>'+hw.ram+' GB RAM · '+hw.gb+' GB de disco</p>'+field('Imagen ISO educativa','setup.id',systems.map(x=>[x.id,x.name]),s.id)+'<p>'+esc(os.note)+'</p>'+
+ field('Memoria USB virtual','setup.opt.usb',['USB 16 GB','USB 32 GB','USB 64 GB'],o.usb||'USB 16 GB')+
+ '<div class="form-grid">'+field('Esquema del USB','setup.scheme',['GPT','MBR'],s.scheme)+field('Firmware del USB','setup.usbMode',['UEFI','Legacy'],s.usbMode)+'</div>'+
+ '<p>Medio virtual · '+(s.inserted?'insertado':s.media?'preparado':s.formatted?'formateado':'pendiente')+'</p><div class="actions">'+btn('Formatear USB','usb-format')+btn('Crear medio','usb-create')+btn('Insertar USB','usb-insert')+btn('Abrir BIOS','nav','bios')+'</div>',
+ ()=>'<div class="form-grid">'+f('Idioma','language',['Español','Inglés'],'Español')+(win?f('Región','region',['Bolivia','España','México','Estados Unidos'],'Bolivia')+f('Teclado','keymap',['Latinoamericano','Español','US'],'Latinoamericano'):f('Inicio','live',['Probar en modo Live','Instalar'],'Probar en modo Live'))+'</div>'+(!win&&o.live!=='Instalar'?btn('Abrir sesión Live','live'):''),
+ ()=>'<div class="form-grid">'+(win?f('Edición','edition',os.id==='server'?['Standard','Datacenter']:['Pro','Home','Education'],'Pro')+f('Activación','activation',['Omitir clave','Usar clave virtual'],'Omitir clave')+(o.activation==='Usar clave virtual'?t('Clave ficticia (XXXXX-XXXXX-XXXXX-XXXXX-XXXXX)','key'):''):f('Teclado','keymap',['Latinoamericano','Español','US'],'Latinoamericano')+f('Red','network',['Ethernet','Wi-Fi','Sin conexión'],'Ethernet'))+'</div>',
+ ()=>win?f('Términos de la práctica','terms',[['','Seleccionar'],['yes','Acepto']],'')+f('Tipo de instalación','type',['Personalizada','Actualización simulada'],'Personalizada'):f('Paquetes','type',['Normal','Mínima'],'Normal')+f('Método de particionado','method',['Automático','Manual'],'Automático'),
+ ()=>diskPanel(p,ui,true)+field('Partición de destino','setup.target',[['','Seleccionar'],...p.vm.parts.map(x=>[x.id,x.role+' · '+x.fs+' · '+format(x.size)])],s.target),
+ ()=>'<progress max="100" value="'+(ui.progress||0)+'"></progress><p>'+(!ui.progress?'Listo para copiar':ui.progress<100?'Copiando sistema y configurando '+(win?'características':'GRUB')+'…':'Listo para reiniciar')+'</p>'+(!ui.progress?btn('Iniciar copia','copy','','primary'):''),
+ ()=>'<div class="form-grid">'+t('Nombre de usuario','user')+t('Nombre del equipo','hostname','PC-LAB')+(win?f('Diagnóstico','privacy',['Solo obligatorio','Opcional'],'Solo obligatorio'):f('Zona horaria','timezone',['America/La_Paz','Europe/Madrid','UTC'],'America/La_Paz'))+'</div>',
+ ()=>'<p>Configuración guardada en el disco virtual.</p>'+btn('Abrir escritorio','nav','desktop','','')+btn('Nueva instalación','setup-reset')
+ ];
+ return '<div class="workspace"><section class="card installer"><div class="section-label">'+esc(os.name)+' · INSTALADOR EDUCATIVO</div><h2>'+steps[step]+'</h2>'+panels[step]()+ (step<7?'<div class="wizard-nav">'+(step>0&&step<5?btn('Anterior','setup-back'):'<span></span>')+btn(step===0?'Reiniciar desde USB':step===5?'Reiniciar':'Continuar','setup-next','','primary')+'</div>':'')+'</section><aside class="card"><h2>Proceso de instalación</h2><ol class="wizard">'+steps.map((x,i)=>'<li class="'+(i===step?'current':i<step?'done':'')+'">'+esc(x)+'</li>').join('')+'</ol></aside></div>';
+}
+function nextStep(p,ui){
+ const s=p.setup,o=s.options;
+ const os=systems.find(x=>x.id===s.id);
+ const errors={0:()=>bootCheck(p),2:()=>o.activation==='Usar clave virtual'&&!/^[A-Z0-9]{5}(?:-[A-Z0-9]{5}){4}$/i.test(o.key||'')?'Escribe una clave con formato válido.':'',3:()=>os.family==='windows'&&o.terms!=='yes'?'Acepta los términos para avanzar.':o.type==='Actualización simulada'&&!p.vm.installed.some(x=>systems.find(y=>y.id===x.system)?.family==='windows')?'Para practicar una actualización, instala primero una edición de Windows.':'',4:()=>targetCheck(p,s.target),5:()=>ui.progress!==100?'Completa la copia antes de reiniciar.':'',6:()=>install(p,s.target,o.user||'')};
+ const error=errors[s.step]?.();if(error)return error;
+ s.step=Math.min(7,s.step+1);return '';
+}
+function autoPartition(p,ui){
+ const os=systems.find(x=>x.id===p.setup.id),free=machine(p).gb-p.vm.parts.reduce((s,x)=>s+x.size,0);
+ const needs=p.bios.mode==='UEFI'&&!p.vm.parts.some(x=>x.role==='EFI');
+ if(free<os.gb+(needs?.3:0))return 'No hay espacio suficiente para el particionado automático.';
+ const before=structuredClone(p.vm.parts);
+ if(needs){const error=partition(p,{size:.3,fs:'FAT32',role:'EFI'});if(error)return error;}
+ const error=partition(p,{size:Math.floor((free-(needs?.3:0))*10)/10,fs:os.family==='windows'?'NTFS':'EXT4',role:os.family==='windows'?'Sistema':'Raíz'});
+ if(error){p.vm.parts=before;return error;}
+ p.setup.target=p.vm.parts.at(-1).id;ui.partition=p.setup.target;return '';
+}
+function command(p,line){
+ const [cmd,...args]=line.trim().split(/\s+/),arg=args.join(' '),vm=p.vm,dir=vm.cwd;
+ const path=arg.startsWith('/')?arg:dir.replace(/\/$/,'')+'/'+arg;
+ switch(cmd.toLowerCase()){
+ case 'help':return 'ipconfig · ping · dir · cd · systeminfo · diskpart · ls · pwd · mkdir · uname · sudo apt update · df -h · free -m';
+ case 'pwd':return dir;
+ case 'ls':case 'dir':return vm.fs[dir].join('  ')||'(directorio vacío)';
+ case 'cd':{const dest=arg==='..'?dir.slice(0,dir.lastIndexOf('/'))||'/':path;if(!Object.hasOwn(vm.fs,dest))return 'Ruta no encontrada.';vm.cwd=dest;return dest;}
+ case 'mkdir':if(!/^[\p{L}\d _.-]+$/u.test(arg)||['.','..','__proto__','constructor'].includes(arg))return 'Nombre de carpeta inválido.';if(Object.hasOwn(vm.fs,path))return 'La carpeta ya existe.';vm.fs[path]=[];vm.fs[dir].push(arg);return 'Carpeta creada.';
+ case 'ping':return arg?'Respuesta simulada de '+arg+' · tiempo=2 ms':'Uso: ping destino';
+ case 'ipconfig':return 'Ethernet virtual · IPv4 192.0.2.10 · máscara 255.255.255.0';
+ case 'systeminfo':case 'uname':return 'PC LAB virtual · x64 · '+machine(p).ram+' GB RAM';
+ case 'free':return 'RAM total: '+machine(p).ram*1024+' MB';
+ case 'df':case 'diskpart':return vm.parts.map(x=>x.role+' '+format(x.size)+' '+x.fs+' · '+format(x.used)+' ocupados').join('\n')||'Disco sin particiones.';
+ case 'sudo':return arg==='apt update'?'Índice virtual de paquetes actualizado.':'Comando educativo disponible: sudo apt update';
+ default:return 'Comando no disponible. Escribe help.';
+ }
+}
+function desktop(p,ui){
+ const entry=p.vm.installed[ui.osIndex]||p.vm.installed[0],os=systems.find(x=>x.id===entry?.system),win=os?.family==='windows';
+ if(!os&&!ui.live)return card('Escritorio virtual','<p>Instala un sistema operativo para iniciar el escritorio.</p>'+btn('Abrir instalador','nav','os','primary'));
+ const apps=win?['Explorador','Administrador de tareas','Dispositivos','Administración de discos','Configuración','CMD','PowerShell']:['Archivos','Monitor del sistema','Configuración','Paquetes','Administración de discos','Terminal'];
+ const active=ui.desktopApp,terminal=['Terminal','CMD','PowerShell'].includes(active);
+ let content='';
+ if(terminal)content='<pre>'+esc(ui.terminal.join('\n'))+'</pre><form id="console"><label>Comando educativo<input name="command" autocomplete="off" placeholder="help" required></label><button>Ejecutar</button></form>';
+ else if(active==='Administración de discos')content=diskPanel(p,ui);
+ else if(['Archivos','Explorador'].includes(active))content='<p>'+esc(p.vm.cwd)+'</p>'+btn('Carpeta superior','desktop-cd','..')+'<ul>'+p.vm.fs[p.vm.cwd].map(x=>'<li>'+btn(esc(x),'desktop-cd',x)+'</li>').join('')+'</ul><form id="new-folder"><label>Nueva carpeta<input name="folder" required></label><button>Crear</button></form>';
+ else if(active==='Paquetes')content=btn('Actualizar índice de paquetes','pkg')+'<p>'+esc(ui.packageStatus||'Repositorio virtual')+'</p>';
+ else if(active==='Dispositivos')content='<ul><li>Controlador gráfico virtual</li><li>Interfaz Ethernet virtual</li><li>Controlador '+esc(p.bios.sata)+'</li></ul>';
+ else if(active)content='<p>Estación x64 · '+machine(p).ram+' GB RAM · '+machine(p).gb+' GB de disco · '+esc(entry?.user||'Invitado')+'</p><p>Firmware '+p.bios.mode+' · TPM '+(p.bios.tpm?'activo':'inactivo')+'</p>';
+ return '<section class="desktop '+(win?'win':'linux')+'"><div class="desktop-top"><strong>'+esc(ui.live?'Sesión Live de Linux':os.name)+'</strong><span>Entorno educativo</span></div>'+
+ (ui.off?'<div class="desktop-window"><h2>Estación apagada</h2>'+btn('Encender','desktop-power')+'</div>':active?'<div class="desktop-window"><div class="split"><h2>'+esc(active)+'</h2>'+btn('Cerrar','desktop-app')+'</div>'+content+'</div>':'')+
+ (!ui.off?'<div class="taskbar">'+btn(win?'Inicio':'Aplicaciones','desktop-menu','','primary')+(p.vm.installed.length>1?field('Arranque dual','ui.osIndex',p.vm.installed.map((x,i)=>[i,systems.find(s=>s.id===x.system).name]),ui.osIndex):'')+btn('Reiniciar','desktop-reboot')+btn('Apagar','desktop-power')+'</div>':'')+
+ (!ui.off&&ui.menu?'<div class="start-menu">'+apps.map(x=>btn(x,'desktop-app',x)).join('')+'</div>':'')+'</section>';
+}
+return {esc,btn,options,field,input,card,diskPanel,installer,nextStep,autoPartition,command,desktop};
+})();
+moduleRegistry.app=(()=>{
+const {catalog,parts,kinds,cables}=moduleRegistry.catalog;
+const {slots,kindOf,fresh,defaults,components,mount,remove,connect,issues,watts,recommended,post,machine,partition,score}=moduleRegistry.engine;
+const {drawScene}=moduleRegistry.scene;
+const {esc,btn,card,field,input,installer,nextStep,autoPartition,desktop,command}=moduleRegistry.install;
+const app=document.querySelector('#app');
+const modules={home:['Resumen','Vista general'],assembly:['Ensamblaje 3D','Mesa de trabajo'],os:['Instalación de SO','Instalador virtual'],bios:['BIOS / UEFI','Firmware'],diagnosis:['Diagnóstico','Prácticas de reparación'],catalog:['Componentes','Catálogo de hardware'],projects:['Mis proyectos','Archivo de proyectos'],evaluation:['Evaluaciones','Informe de desempeño'],desktop:['Escritorio virtual','Estación instalada'],settings:['Configuración','Preferencias']};
+const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10','M3 4h18v13H3z M8 21h8 M12 17v4','M6 6h12v12H6z M9 9h6v6H9z M2 9h4 M2 15h4 M18 9h4 M18 15h4 M9 2v4 M15 2v4 M9 18v4 M15 18v4','M2 12h5l3-7 4 14 3-7h5','M4 6h16v14H4z M3 3h18v3H3z M9 11h6','M3 7h7l2 2h9v11H3z','M5 3h14v18H5z M8 9l2 2 4-4 M8 16h8','M3 4h18v15H3z M7 9l3 3-3 3 M13 15h4','M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6'];
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="'+icons[Object.keys(modules).indexOf(n)]+'"/></svg>';
+const cases=[
+['Sin alimentación','Los ventiladores no responden al pulsar el botón.','Conectar POWER SW'],
+['Sin imagen','El monitor está conectado a la placa y la CPU carece de vídeo integrado.','Conectar el monitor a la GPU'],
+['RAM mal instalada','El indicador DRAM queda encendido tras añadir un DIMM.','Reinsertar la RAM en DIMM A2'],
+['CPU incompatible','La CPU usa AM5 y la placa LGA1700.','Igualar los sockets de CPU y placa'],
+['Fuente insuficiente','La estación se apaga con una carga de 510 W y una fuente de 450 W.','Instalar una fuente de mayor potencia'],
+['Sobrecalentamiento','La temperatura sube rápidamente y CPU FAN marca 0 RPM.','Conectar CPU FAN y revisar el disipador'],
+['Disco ausente','Una unidad SATA está alimentada, pero el firmware no la detecta.','Conectar el cable de datos SATA'],
+['Error de arranque','El disco GPT se intenta iniciar en Legacy.','Cambiar el firmware a UEFI'],
+['SO no encontrado','El disco aparece sin sistema instalado.','Arrancar desde el medio de instalación'],
+['Prioridad incorrecta','El firmware vuelve al instalador en cada reinicio.','Poner el disco primero en el orden de arranque'],
+['Controlador faltante','El escritorio marca el adaptador de red sin controlador.','Instalar el controlador virtual del adaptador'],
+['Particionado','El disco GPT carece de partición EFI.','Crear una partición EFI FAT32'],
+['Configuración de BIOS','Windows 11 informa que TPM está desactivado.','Activar TPM en el firmware']
+];
+const initialView=()=>({yaw:-.49,pitch:.27,zoom:1,panX:0,panY:0});
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
+const db=read('pc-lab-projects',{projects:[fresh()]});
+let p=db.projects.find(x=>x.id===db.active)||db.projects[0],biosDraft={...p.bios};
+const prefs={theme:'dark',quality:'Media',shadows:true,fps:false,...read('pc-lab-preferences',{})};
+const ui={route:'assembly',slot:'board',selected:catalog.find(x=>x.kind==='board').id,search:'',category:'',tab:'parts',view:initialView(),wire:'atx',port:'',notice:'',partition:'',diskDraft:{size:64,fs:'NTFS',role:'Sistema'},caseIndex:0,solution:'',progress:0,terminal:[],osIndex:0,rotate:0,...prefs};
+let cleanup,copyTimer,noticeTimer,thumbObserver;
+function persist(){try{db.active=p.id;localStorage.setItem('pc-lab-projects',JSON.stringify(db));localStorage.setItem('pc-lab-preferences',JSON.stringify(prefs));}catch{ui.notice='El navegador no pudo guardar el progreso.'}}
+function log(text){p.activity.unshift({text,date:new Date().toISOString()});p.activity=p.activity.slice(0,80);persist()}
+function flash(text,error=false){ui.notice=text;ui.error=error;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{ui.notice='';document.querySelector('.toast')?.remove()},4500)}
+function done(error,success){if(error){p.errors++;flash(error,true);persist()}else{log(success);flash(success)}}
+function go(route){if(!modules[route])return;if(route==='bios'&&ui.route!=='bios')biosDraft={...p.bios};ui.route=route;ui.menu=false;history.replaceState(null,'','#'+route)}
+function pick(slot){ui.slot=slot;ui.selected=p.hardware[slot]||catalog.find(x=>x.kind===kindOf(slot))?.id||'';ui.rotate=0}
+function fit(id,slot){const error=mount(p,slot,id);done(error,'Instalado · '+(parts[id]?.model||'pieza'));if(!error){pick(slot);ui.snap={slot,time:performance.now()};ui.isolate=false;}}
+function boot(){
+ p.post=post(p);done(p.post.ok?'':p.post.reason,p.post.stage);
+ if(p.post.beeps)try{const a=new AudioContext();for(let i=0;i<p.post.beeps;i++){const n=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.19;n.frequency.value=p.post.ok?800:430;g.gain.value=.055;n.connect(g).connect(a.destination);n.start(t);n.stop(t+.1)}setTimeout(()=>a.close(),800)}catch{}
+}
+const title=(name,description,extra='')=>'<div class="heading"><div><h1>'+name+'</h1><p>'+description+'</p></div>'+extra+'</div>';
+const statuses=()=>issues(p).length?'<ul class="issues">'+issues(p).map(x=>'<li class="'+x.level+'"><b>'+({critical:'Error',warning:'Advertencia',recommendation:'Recomendación'}[x.level])+'</b> '+esc(x.detail)+'<small>'+esc(x.fix)+'</small></li>').join('')+'</ul>':'<p>Sin conflictos detectados entre las piezas instaladas.</p>';
+const price=x=>p.prices[p.currency]?.[x.id]??(x.price*(p.currency==='Bs'?6.96:1));
+const money=n=>new Intl.NumberFormat('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' '+p.currency;
+const groups=()=>Object.values(Object.groupBy(components(p),x=>x.id));
+const total=()=>components(p).reduce((s,x)=>s+price(x),0);
+function quote(){
+ return '<div class="split"><strong>'+components(p).length+' piezas instaladas</strong>'+field('Moneda','currency',['USD','Bs'],p.currency)+'</div><div class="table-wrap"><table><thead><tr><th>Componente y modelo</th><th>Cant.</th><th>Precio unitario</th><th>Subtotal</th></tr></thead><tbody>'+groups().map(group=>{const x=group[0];return '<tr><td>'+esc(kinds[x.kind]+' · '+x.maker+' '+x.model)+'</td><td>'+group.length+'</td><td><input aria-label="Precio de '+esc(x.model)+'" data-field="price.'+x.id+'" type="number" min="0" step="0.01" value="'+price(x).toFixed(2)+'"></td><td>'+money(group.length*price(x))+'</td></tr>'}).join('')+'</tbody></table></div><div class="split"><strong>'+money(total())+'</strong><span>'+watts(p)+' W estimados · fuente sugerida '+recommended(p)+' W</span></div><div class="actions">'+btn('Exportar CSV','csv')+btn('Imprimir / guardar PDF','print','budget')+'</div>';
+}
+const searchMatch=x=>(x.maker+' '+x.model).toLowerCase().includes(ui.search.toLowerCase());
+function assembly(){
+ const selected=parts[ui.selected],installed=parts[p.hardware[ui.slot]];
+ const list=catalog.filter(x=>x.kind===kindOf(ui.slot)&&searchMatch(x));
+ const steps={case:'Retira la tapa lateral.',board:'Alinea la placa con los separadores.',cpu:'Alinea la marca de orientación de CPU y socket.',paste:'Aplica pasta térmica en la CPU.',cooler:'Monta el disipador y conéctalo a CPU FAN.',ram1:'Inserta un módulo en DIMM A2. Utiliza B2 para doble canal.',psu:'Instala la fuente en su bahía.',disk1:'Instala el almacenamiento y conecta ambos cables si es SATA.',monitor:'Conecta un monitor a la salida activa.'};
+ const step=Object.keys(steps).find(x=>!p.hardware[x]);
+ return title('Taller de ensamblaje','Instala componentes, conecta el cableado y ejecuta la verificación POST.',btn('Encender equipo','power','','primary'))+
+ '<div class="metrics"><div><span>COMPONENTES</span><strong>'+components(p).length+'</strong></div><div><span>CONEXIONES</span><strong>'+Object.keys(p.wires).length+' <small>/ '+cables.length+'</small></strong></div><div><span>CONSUMO</span><strong>'+watts(p)+' <small>W</small></strong></div><div><span>ESTADO DEL EQUIPO</span><strong class="status">'+(p.post?.ok?'POST aprobado':p.post?'POST detenido':'En preparación')+'</strong></div></div>'+
+ '<div class="lab-grid"><section class="viewer"><div class="viewer-head"><div><i></i><b>Estación 3D</b></div>'+btn(p.open?'Cerrar tapa':'Retirar tapa','lid')+'</div><canvas id="scene" aria-label="Vista tridimensional del equipo"></canvas><div class="viewer-controls">'+btn('−','camera','out')+btn('+','camera','in')+btn('Desplazar','camera','pan',ui.pan?'selected':'')+btn('Centrar','camera','reset')+btn('Explosionada','toggle','explode',ui.explode?'selected':'')+btn('Transparencia','toggle','glass',ui.glass?'selected':'')+btn('Aislar','toggle','isolate',ui.isolate?'selected':'')+'</div><div class="viewer-foot"><span>Arrastra para girar · rueda para zoom</span><span>MODELO PROCEDURAL</span></div></section>'+
+ '<aside class="card side-panel"><div class="tabs">'+btn('Piezas','tab','parts',ui.tab==='parts'?'selected':'')+btn('Cableado','tab','wires',ui.tab==='wires'?'selected':'')+'</div>'+
+ (ui.tab==='parts'?'<h2>Instalar componente</h2>'+field('Anclaje','slot',Object.entries(slots),ui.slot)+input('Buscar en la categoría','search',ui.search,'placeholder="Marca o modelo"')+field('Pieza','selected',list.map(x=>[x.id,x.maker+' '+x.model]),selected?.id)+'<div class="part-tile" '+(selected?'draggable="true" data-part="'+selected.id+'"':'')+'>'+icon('bios')+'<div><strong>'+esc(selected?.model||'Sin coincidencias')+'</strong><small>'+esc(selected?selected.maker+' · '+selected.watts+' W':'')+'</small></div></div><div class="actions">'+btn('Instalar','mount','','primary')+btn('Girar pieza','rotate')+(installed?btn('Retirar','remove','','danger'):'')+'</div><small>'+esc(installed?'Instalado · '+installed.model:'Anclaje libre')+'</small>':
+ '<h2>Conectar cable</h2>'+field('Primer extremo','wire',cables.map(x=>[x[0],x[1]+' · '+x[2]]),ui.wire)+field('Puerto de destino','port',[['','Seleccionar puerto'],...cables.map(x=>x[3])],ui.port)+'<div class="actions">'+btn('Conectar','connect','','primary')+btn('Desconectar','disconnect')+'</div><p>'+cables.filter(x=>p.wires[x[0]]).map(x=>x[1]).join(' · ')+'</p>')+
+ '<hr>'+field('Modo de aprendizaje','mode',[['guided','Guiado'],['free','Libre'],['exam','Evaluación']],p.mode)+'</aside></div>'+
+ (p.mode==='guided'?card('Siguiente paso','<p>'+esc(step?steps[step]:'Revisa las conexiones y ejecuta el POST.')+'</p>'+(step?btn('Seleccionar anclaje','guide',step):btn('Abrir cableado','tab','wires'))):'')+
+ (p.post?card(p.post.stage,'<p>'+esc(p.post.reason)+' · '+p.post.beeps+' señales sonoras.</p>'+(p.post.ok?btn('Abrir BIOS','nav','bios','primary'):'')):'')+
+ '<div class="workspace">'+card('Presupuesto',quote())+card('Compatibilidad',p.mode==='exam'?'<p>Consulta el informe de evaluación.</p>':statuses())+'</div>';
+}
+
+const draftSpeed=(board,draft)=>!board?Infinity:draft.profile?board.spec.mhz:({3:1333,4:2666,5:4800}[board.spec.ddr]);
+function firmware(){
+ const hw=machine(p),ram=components(p).filter(part=>part.kind==='ram'),board=parts[p.hardware.board],mhz=ram.length?Math.min(...ram.map(part=>part.spec.mhz),draftSpeed(board,biosDraft)):3200;
+ const channel=ram.length===0?(p.vm.source==='assembled'?'Sin memoria':'Doble canal virtual'):p.hardware.ram1&&p.hardware.ram2||p.hardware.ram3&&p.hardware.ram4?'Doble canal':'Canal simple';
+ const x=(label,key,list)=>field(label,'bios.'+key,list,biosDraft[key]),toggle=(label,key)=>x(label,key,[[true,'Activado'],[false,'Desactivado']]);
+ return title('BIOS / UEFI','Ajusta el firmware virtual y guarda los cambios.')+'<div class="workspace">'+card('Configuración del firmware','<div class="form-grid">'+x('Primera prioridad / Boot Menu','boot',['USB','Disco','Red'])+x('Modo de arranque','mode',['UEFI','Legacy'])+toggle('Secure Boot','secure')+toggle('TPM 2.0','tpm')+x('Controladora SATA','sata',['AHCI','IDE','RAID'])+toggle('Intel VT-x / AMD-V','virtual')+toggle('Perfil XMP / EXPO','profile')+x('Revisión de BIOS','revision',[1,2,3,4])+'</div><div class="actions">'+btn('Guardar y reiniciar','bios-save','','primary')+btn('Restaurar predeterminados','bios-reset')+'</div>')+
+ card('Información del sistema','<dl><dt>Procesador</dt><dd>'+esc(parts[p.hardware.cpu]?.model||'CPU virtual x64')+'</dd><dt>Memoria</dt><dd>'+hw.ram+' GB · '+mhz+' MHz · '+channel+'</dd><dt>Almacenamiento</dt><dd>'+hw.gb+' GB</dd><dt>Temperatura simulada</dt><dd>'+(issues(p).some(x=>x.id==='thermal')?78:p.post?.ok?46:37)+' °C</dd><dt>Modo de arranque</dt><dd>'+esc(p.bios.mode)+'</dd></dl>')+'</div>';
+}
+const specNames={formats:'Formatos',gpu:'Longitud máx. GPU (mm)',height:'Altura (mm)',socket:'Socket',chip:'Chipset',format:'Formato',ddr:'Generación DDR',cap:'Capacidad máxima (GB)',mhz:'Frecuencia (MHz)',slots:'Ranuras',sata:'Puertos SATA',m2:'Protocolos M.2',pcie:'Ranuras PCIe',bios:'Revisión de BIOS',video:'Vídeo integrado',gb:'Capacidad (GB)',vram:'Memoria gráfica (GB)',pins:'Conectores PCIe',capacity:'Potencia (W)',rating:'Certificación',modular:'Modular',bus:'Interfaz',protocol:'Protocolo',sockets:'Sockets',tdp:'Capacidad térmica (W)',length:'Longitud (mm)'};
+function library(){
+ const list=catalog.filter(x=>(!ui.category||x.kind===ui.category)&&searchMatch(x));
+ return title('Catálogo de componentes','Consulta especificaciones y selecciona piezas para el taller.')+
+ '<div class="card catalog-filters">'+input('Buscar componente','search',ui.search,'placeholder="Marca o modelo"')+field('Categoría','category',[['','Todas'],...Object.entries(kinds)],ui.category)+'</div><div class="catalog-grid">'+list.map(x=>'<section class="card product"><div class="product-art"><canvas data-thumb="'+x.kind+'" aria-label="Ilustración procedural de '+kinds[x.kind]+'"></canvas></div><div class="section-label">'+esc(kinds[x.kind]+' · '+x.maker)+'</div><h2>'+esc(x.model)+'</h2><p>'+x.watts+' W · '+money(price(x))+'</p><details><summary>Especificaciones</summary><dl>'+Object.entries(x.spec).map(([k,v])=>'<dt>'+esc(specNames[k]||k)+'</dt><dd>'+esc(typeof v==='boolean'?(v?'Sí':'No'):v)+'</dd>').join('')+'</dl></details>'+btn('Llevar a la mesa','choose',x.id)+'</section>').join('')+'</div>'+(list.length?'':'<p>Sin coincidencias.</p>');
+}
+function diagnostic(){
+ const [name,symptom,solution]=cases[ui.caseIndex];
+ const answers=[solution,...[1,4,7].map(i=>cases[(ui.caseIndex+i)%cases.length][2])].sort();
+ return title('Diagnóstico y mantenimiento','Selecciona y aplica una corrección para cada escenario virtual.')+'<div class="workspace">'+card(name,'<p>'+esc(symptom)+'</p>'+(ui.hint&&p.mode!=='exam'?'<p>Revisa el subsistema señalado por el síntoma antes de cambiar otros componentes.</p>':'')+field('Acción correctiva','solution',[['','Seleccionar'],...answers],ui.solution)+'<div class="actions">'+btn('Aplicar corrección','repair','','primary')+(p.mode==='exam'?'':btn('Mostrar pista','toggle','hint'))+'</div>')+card('Escenarios',field('Práctica','caseIndex',cases.map((c,i)=>[i,c[0]]),ui.caseIndex)+'<p>'+p.diagnosed.length+' de '+cases.length+' resueltos</p>')+'</div>';
+}
+function projects(){
+ return title('Mis proyectos','Continúa una práctica o exporta su configuración.',btn('Nuevo proyecto','new','','primary'))+
+ '<div class="workspace">'+card('Proyectos guardados',db.projects.map(x=>'<div class="project-row"><div><strong>'+esc(x.name)+'</strong><small>'+Object.keys(x.hardware).length+' piezas · '+x.vm.installed.length+' sistemas'+(x.id===p.id?' · activo':'')+'</small></div><div class="actions">'+btn('Abrir','project-open',x.id)+btn('Duplicar','project-copy',x.id)+btn('Eliminar','project-delete',x.id,'danger')+'</div></div>').join('')+'<div class="actions">'+btn('Importar JSON','import')+btn('Exportar JSON','export')+'</div><input id="project-file" type="file" accept=".json,application/json" hidden>')+
+ card('Proyecto activo',input('Nombre','project.name',p.name)+'<div class="actions">'+btn('Reiniciar práctica','project-reset','','danger')+btn('Informe técnico','print','report')+btn('Exportar especificaciones','specs')+'</div>')+'</div>'+
+ card('Historial de actividades',p.activity.length?'<ul class="history">'+p.activity.map(x=>'<li><span>'+esc(x.text)+'</span><time>'+esc(new Date(x.date).toLocaleString('es-BO'))+'</time></li>').join('')+'</ul>':'<p>Aún no hay actividades.</p>');
+}
+function evaluation(){
+ const result=score(p);
+ return title('Evaluaciones prácticas','Revisa el resultado de la práctica activa.',btn('Exportar informe','print','report','primary'))+'<div class="workspace">'+card('Calificación','<div class="score">'+result.total+' <span>/ 100</span></div><p>'+p.errors+' errores · '+result.minutes+' minutos</p>'+btn('Activar modo evaluación','exam'))+card('Desglose','<dl>'+result.entries.map(([x,v])=>'<dt>'+x+'</dt><dd>'+v+' puntos</dd>').join('')+'</dl>')+'</div>';
+}
+function settings(){
+ return title('Configuración','Personaliza la interfaz y el rendimiento de la estación.')+card('Preferencias','<div class="form-grid">'+field('Tema','pref.theme',[['dark','Oscuro'],['light','Claro']],ui.theme)+field('Calidad gráfica','pref.quality',['Baja','Media','Alta','Ultra'],ui.quality)+field('Sombras','pref.shadows',[[true,'Sí'],[false,'No']],ui.shadows)+field('Indicador FPS','pref.fps',[[true,'Sí'],[false,'No']],ui.fps)+'</div><div class="actions">'+btn('Alternar pantalla completa','fullscreen')+'</div>');
+}
+function home(){
+ return title('Resumen del laboratorio','Continúa tu práctica o abre un módulo independiente.')+
+ '<div class="catalog-grid">'+Object.entries(modules).filter(([key])=>key!=='home').map(([key,[name,detail]])=>'<section class="card module">'+icon(key)+'<h2>'+name+'</h2><p>'+detail+'</p>'+btn('Abrir módulo','nav',key)+'</section>').join('')+'</div>';
+}
+const pages={home,assembly,os:()=>title('Instalación de sistemas operativos','Prepara un USB virtual, particiona el disco y realiza la instalación.')+installer(p,ui),bios:firmware,diagnosis:diagnostic,catalog:library,projects,evaluation,desktop:()=>title('Escritorio virtual','Practica con aplicaciones y comandos educativos.')+desktop(p,ui),settings};
+function render(){
+ cleanup?.();thumbObserver?.disconnect();document.documentElement.dataset.theme=ui.theme;
+ const scroll=document.querySelector('main')?.scrollTop||0;
+ app.innerHTML='<div class="shell"><aside class="sidebar"><div class="brand"><div class="brand-icon">'+icon('bios')+'</div><div>PC LAB <em>3D</em><small>LABORATORIO VIRTUAL</small></div></div><div class="nav-label">ESPACIO DE TRABAJO</div><nav>'+Object.entries(modules).map(([id,[name]])=>'<button aria-label="'+name+'" class="'+(ui.route===id?'active':'')+'" data-act="nav" data-value="'+id+'">'+icon(id)+'<span>'+name+'</span></button>').join('')+'</nav><div class="side-footer"><i></i> Simulación educativa</div></aside><div class="surface"><header><span>Laboratorio <b> / </b> '+modules[ui.route][1]+'</span><div class="header-tools"><span class="project-status"><i></i>'+esc(p.name)+'</span>'+btn('Pantalla completa','fullscreen')+'</div></header><main>'+pages[ui.route]()+'</main></div></div>'+
+ (ui.notice?'<div class="toast '+(ui.error?'error':'')+'" role="status">'+esc(ui.notice)+'</div>':'');
+ document.querySelector('main').scrollTop=scroll;
+ if(ui.route==='catalog'&&typeof IntersectionObserver!=='undefined'){
+ thumbObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const thumb=entry.target,kind=thumb.dataset.thumb,slot=Object.keys(slots).find(key=>kindOf(key)===kind);drawScene(thumb,p,{thumbnail:true,isolate:true,slot,rotate:kind==='ram'?Math.PI/3:0,view:{...initialView(),zoom:kind==='case'?1.05:kind==='board'?1.15:kind==='ram'?3:2.4},quality:'Baja'},()=>{},()=>{},()=>{});thumbObserver.unobserve(thumb)}});
+ app.querySelectorAll('[data-thumb]').forEach(thumb=>thumbObserver.observe(thumb));
+ }
+ const canvas=document.querySelector('#scene');if(canvas)cleanup=drawScene(canvas,p,ui,slot=>{pick(slot);render()},(id,slot)=>{fit(id,slot);render()},()=>{boot();render()});
+}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function printReport(kind){
+ const w=window.open('','_blank');if(!w){flash('El navegador bloqueó la ventana de impresión.',true);return;}
+ const result=score(p);
+ const report=kind==='budget'?quote():quote()+statuses()+'<h2>Evaluación · '+result.total+' / 100</h2><dl>'+result.entries.map(([x,v])=>'<dt>'+x+'</dt><dd>'+v+'</dd>').join('')+'</dl><p>Firmware '+esc(p.bios.mode)+' · '+p.vm.installed.length+' sistemas instalados</p>';
+ const wrapper=document.createElement('div');wrapper.innerHTML=report;wrapper.querySelectorAll('button,select').forEach(el=>el.remove());wrapper.querySelectorAll('input').forEach(el=>el.replaceWith(document.createTextNode(el.value)));
+ w.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><title>PC LAB 3D</title><style>body{font:16px system-ui;margin:40px}td,th{padding:8px;border-bottom:1px solid #aaa}table{width:100%;border-collapse:collapse}small{display:block}</style><h1>PC LAB 3D · '+esc(p.name)+'</h1>'+wrapper.innerHTML+'</html>');w.document.close();w.print();
+}
+function activate(project){clearInterval(copyTimer);p=project;ui.progress=p.setup.copied?100:0;ui.partition='';ui.desktopApp='';ui.terminal=[];ui.osIndex=0;ui.live=false;ui.off=false;biosDraft={...p.bios};persist()}
+function resetSetup(){
+ clearInterval(copyTimer);p.setup={...fresh().setup,id:p.setup.id,scheme:p.bios.mode==='UEFI'?'GPT':'MBR',usbMode:p.bios.mode};p.bios.boot='USB';ui.progress=0;ui.live=false;
+}
+
+function apply(act,v){
+ switch(act){
+ case 'nav':go(v);break;
+ case 'fullscreen':Promise.resolve(document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()).catch(()=>{flash('Pantalla completa no disponible.',true);render()});break;
+ case 'tab':ui.tab=v;break;
+ case 'toggle':ui[v]=!ui[v];break;
+ case 'lid':p.open=!p.open;log(p.open?'Tapa retirada':'Gabinete cerrado');break;
+ case 'guide':pick(v);ui.tab='parts';break;
+ case 'choose':pick(Object.keys(slots).find(s=>kindOf(s)===parts[v].kind&&!p.hardware[s])||Object.keys(slots).find(s=>kindOf(s)===parts[v].kind));ui.selected=v;ui.search='';ui.tab='parts';ui.isolate=true;go('assembly');break;
+ case 'camera':if(v==='reset')ui.view=initialView();else if(v==='pan')ui.pan=!ui.pan;else ui.view.zoom=Math.max(.5,Math.min(2.7,ui.view.zoom*(v==='in'?1.16:.86)));break;
+ case 'rotate':ui.rotate+=Math.PI/4;ui.isolate=true;break;
+ case 'mount':fit(ui.selected,ui.slot);break;
+ case 'remove':done(remove(p,ui.slot),'Pieza retirada');break;
+ case 'connect':done(connect(p,ui.wire,ui.port),'Cable conectado');break;
+ case 'disconnect':delete p.wires[ui.wire];p.post=null;log('Cable desconectado');break;
+ case 'power':boot();break;
+ case 'bios-reset':biosDraft=defaults();break;
+ case 'bios-save':p.bios={...biosDraft};p.post=null;done('','Firmware guardado');break;
+ case 'usb-format':p.setup.formatted=true;p.setup.media=false;p.setup.inserted=false;log('USB virtual formateado');break;
+ case 'usb-create':if(!p.setup.formatted)done('Formatea el USB virtual primero.','');else{p.setup.media=true;log('Medio de arranque creado')}break;
+ case 'usb-insert':if(!p.setup.media)done('Crea el medio de arranque primero.','');else{p.setup.inserted=true;log('USB virtual insertado')}break;
+ case 'setup-next':{const error=nextStep(p,ui);done(error,p.setup.step===7?'Sistema instalado':'Avance en el instalador');if(!error&&p.setup.step===7){ui.live=false;ui.off=false;ui.osIndex=p.vm.installed.length-1;}break;}
+ case 'setup-back':p.setup.step--;break;
+ case 'setup-reset':resetSetup();log('Nueva instalación preparada');break;
+ case 'live':ui.live=true;ui.off=false;go('desktop');break;
+ case 'copy':ui.progress=1;clearInterval(copyTimer);copyTimer=setInterval(()=>{ui.progress=Math.min(100,ui.progress+11);if(ui.progress===100){clearInterval(copyTimer);p.setup.copied=true;persist()}if(ui.route==='os')render()},230);break;
+ case 'partition-select':{ui.partition=v;const x=p.vm.parts.find(y=>y.id===v);if(x)ui.diskDraft={size:x.size,fs:x.fs,role:x.role};break;}
+ case 'partition-save':case 'partition-format':done(partition(p,{...ui.diskDraft,id:ui.partition,format:act==='partition-format'}),act==='partition-format'?'Partición formateada':'Particionado guardado');break;
+ case 'partition-delete':if(confirm('¿Eliminar esta partición virtual y su contenido?')){p.vm.parts=p.vm.parts.filter(x=>x.id!==ui.partition);p.vm.installed=p.vm.installed.filter(x=>x.partition!==ui.partition);ui.partition='';log('Partición eliminada')}break;
+ case 'partition-auto':done(autoPartition(p,ui),'Particionado automático aplicado');break;
+ case 'desktop-menu':ui.menu=!ui.menu;break;
+ case 'desktop-app':ui.desktopApp=v;ui.menu=false;break;
+ case 'desktop-power':ui.off=!ui.off;ui.menu=false;break;
+ case 'desktop-reboot':
+ ui.desktopApp='';ui.menu=false;ui.off=false;ui.live=false;
+ if(p.bios.boot==='USB'&&p.setup.inserted&&p.setup.step<7){go('os');flash('Arranque desde USB virtual');}
+ else if(p.bios.boot!=='Disco'){go('bios');flash('Selecciona un dispositivo de arranque válido.',true);}
+ else flash('Estación reiniciada');
+ break;
+ case 'desktop-cd':command(p,'cd '+v);break;
+ case 'pkg':ui.packageStatus=command(p,'sudo apt update');break;
+ case 'repair':if(ui.solution!==cases[ui.caseIndex][2])done('La acción no resuelve el síntoma.','');else{if(!p.diagnosed.includes(ui.caseIndex))p.diagnosed.push(ui.caseIndex);done('','Escenario resuelto')}break;
+ case 'exam':p.mode='exam';p.started=Date.now();p.errors=0;go('assembly');log('Evaluación iniciada');break;
+ case 'new':{const x=fresh('Proyecto '+(db.projects.length+1));db.projects.push(x);activate(x);log('Proyecto creado');break;}
+ case 'project-open':activate(db.projects.find(x=>x.id===v));flash('Proyecto abierto');break;
+ case 'project-copy':{const x=structuredClone(db.projects.find(x=>x.id===v));x.id=crypto.randomUUID();x.name+=' (copia)';db.projects.push(x);activate(x);log('Proyecto duplicado');break;}
+ case 'project-delete':if(confirm('¿Eliminar este proyecto local?')){db.projects=db.projects.filter(x=>x.id!==v);if(!db.projects.length)db.projects.push(fresh());if(p.id===v)activate(db.projects[0]);}break;
+ case 'project-reset':if(confirm('¿Reiniciar los componentes, conexiones y discos virtuales de este proyecto?')){const x={...fresh(p.name),id:p.id};db.projects=db.projects.map(y=>y.id===p.id?x:y);activate(x);log('Práctica reiniciada')}break;
+ case 'import':document.querySelector('#project-file')?.click();return false;
+ case 'export':download('pc-lab-proyecto.json',JSON.stringify({version:1,project:p},null,2),'application/json');break;
+ case 'specs':download('pc-lab-especificaciones.json',JSON.stringify({nombre:p.name,componentes:components(p),watts:watts(p),conexiones:p.wires,firmware:p.bios,sistemas:p.vm.installed},null,2),'application/json');break;
+ case 'csv':{const rows=[['Categoría','Fabricante','Modelo','Cantidad','Precio '+p.currency,'Subtotal','Vatios'],...groups().map(g=>[kinds[g[0].kind],g[0].maker,g[0].model,g.length,price(g[0]).toFixed(2),(g.length*price(g[0])).toFixed(2),g.length*g[0].watts]),['Total','','','', '',total().toFixed(2),watts(p)]];download('pc-lab-presupuesto.csv','\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');break;}
+ case 'print':printReport(v);break;
+ }
+ persist();return true;
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&apply(b.dataset.act,b.dataset.value||'')!==false)render()});
+app.addEventListener('dragstart',e=>{const item=e.target.closest('[data-part]');if(item)e.dataTransfer.setData('text/plain',item.dataset.part)});
+app.addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(e.target);
+ if(e.target.id==='console'){const line=String(data.get('command'));ui.terminal.push('> '+line,command(p,line));ui.terminal=ui.terminal.slice(-70);}
+ if(e.target.id==='new-folder')flash(command(p,'mkdir '+data.get('folder')));
+ persist();render();document.querySelector('#console input')?.focus();
+});
+function projectFrom(raw){
+ const x=raw?.version===1?raw.project:null;
+ if(!x||typeof x.name!=='string'||!x.hardware||!x.wires||!x.bios||!x.setup?.options||!Array.isArray(x.vm?.parts)||!Array.isArray(x.vm?.installed)||!x.vm.fs||!Object.hasOwn(x.vm.fs,x.vm.cwd)||!Array.isArray(x.activity)||!Array.isArray(x.diagnosed)||!Number.isInteger(x.setup.step)||x.setup.step<0||x.setup.step>7||!['w7','w10','w11','ubuntu','mint','debian','fedora','server'].includes(x.setup.id))throw Error();
+ if(!Object.entries(x.hardware).every(([s,id])=>Object.hasOwn(slots,s)&&parts[id]?.kind===kindOf(s))||!x.vm.parts.every(y=>typeof y.id==='string'&&Number.isFinite(y.size)&&y.size>0)||!Object.values(x.vm.fs).every(Array.isArray))throw Error();
+ return {...fresh(x.name.slice(0,100)||'Proyecto importado'),...x,id:crypto.randomUUID()};
+}
+app.addEventListener('change',async e=>{
+ const el=e.target,key=el.dataset.field,v=el.value;
+ if(el.id==='project-file'&&el.files[0]){
+ try{const x=projectFrom(JSON.parse(await el.files[0].text()));db.projects.push(x);activate(x);log('Proyecto importado')}catch{flash('El archivo no contiene un proyecto válido de PC LAB 3D.',true)}
+ render();return;
+ }
+ if(!key)return;
+ if(key==='slot'){ui.search='';pick(v);}
+ else if(['search','category','selected','wire','port','solution'].includes(key))ui[key]=v;
+ else if(key==='caseIndex'){ui.caseIndex=Number(v);ui.solution='';ui.hint=false;}
+ else if(key==='ui.osIndex'){ui.osIndex=Number(v);ui.desktopApp='';}
+ else if(['mode','currency'].includes(key))p[key]=v;
+ else if(key==='project.name')p.name=v.trim().slice(0,100)||'Proyecto sin título';
+ else if(key.startsWith('pref.')){const k=key.slice(5);ui[k]=prefs[k]=['fps','shadows'].includes(k)?v==='true':v;}
+ else if(key.startsWith('price.')){if(Number.isFinite(Number(v))&&Number(v)>=0){p.prices[p.currency]??={};p.prices[p.currency][key.slice(6)]=Number(v)}}
+ else if(key.startsWith('bios.')){const k=key.slice(5);biosDraft[k]=typeof biosDraft[k]==='boolean'?v==='true':k==='revision'?Number(v):v;}
+ else if(key.startsWith('partition.')){const k=key.slice(10);ui.diskDraft[k]=k==='size'?Number(v):v;if(k==='role'&&v==='EFI')ui.diskDraft.fs='FAT32';if(k==='role'&&v==='Swap')ui.diskDraft.fs='Swap';}
+ else if(key.startsWith('setup.opt.')){p.setup.options[key.slice(10)]=v;if(key==='setup.opt.usb'){p.setup.formatted=false;p.setup.media=false;p.setup.inserted=false;}}
+ else if(key.startsWith('setup.')){p.setup[key.slice(6)]=v;if(['setup.id','setup.scheme','setup.usbMode'].includes(key)){p.setup.media=false;p.setup.inserted=false;}}
+ else if(key.startsWith('vm.')){
+ const k=key.slice(3),used=p.vm.parts.reduce((sum,x)=>sum+x.size,0);
+ if(k==='scheme'&&p.vm.parts.length&&v!==p.vm.scheme)flash('Elimina las particiones antes de cambiar el esquema.',true);
+ else if(k==='gb'&&Number(v)<used)flash('La capacidad es inferior al tamaño de las particiones.',true);
+ else if(k==='source'){const old=p.vm.source;p.vm.source=v;if(machine(p).gb<used){p.vm.source=old;flash('El disco seleccionado no admite las particiones existentes.',true)}}
+ else p.vm[k]=k==='gb'?Math.max(8,Math.min(8192,Number(v)||8)):k==='ram'?Math.max(1,Math.min(256,Number(v)||1)):v;
+ }
+ persist();
+ if(key==='search'&&ui.route==='assembly'&&(!parts[ui.selected]||!searchMatch(parts[ui.selected])))ui.selected=catalog.find(x=>x.kind===kindOf(ui.slot)&&searchMatch(x))?.id||'';
+ if(el.tagName==='INPUT'&&['text','number'].includes(el.type)&&key!=='search'&&!key.startsWith('price.'))return;
+ if(el.tagName==='INPUT'){setTimeout(render,140);return;}
+ render();
+});
+window.addEventListener('keydown',e=>{if(ui.route==='bios'&&e.key==='F10'){e.preventDefault();apply('bios-save','');render()}});
+if(modules[location.hash.slice(1)])go(location.hash.slice(1));
+ui.progress=p.setup.copied?100:0;
+render();persist();
+
+return {};
+})();
+})();
+</script></body></html>
